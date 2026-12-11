@@ -25,7 +25,11 @@ Predict(object, ...)
 
 \arguments{
   \item{object}{a model object for which predictions are desired.}
-  \item{newdata, se.fit, scale, df, interval, level, type, terms, na.action, pred.var, weights}{see \code{\link{predict.lm}}.}
+  \item{newdata, se.fit, scale, interval, level, type, terms, na.action, pred.var, weights}{see \code{\link{predict.lm}}.}
+  \item{df}{degrees of freedom for the interval quantiles. When omitted, uses
+    the model's residual degrees of freedom if \code{scale} is estimated and
+    \code{Inf} if \code{scale} is supplied. Use \code{df = Inf} for
+    normal-based intervals.}
   \item{vcov.}{optional, either a function to compute the coefficient covariance matrix of 
     \code{object} (e.g., \code{\link{hccm}}) or a coefficient covariance matrix (as returned,
     e.g., by \code{\link{hccm}}).  To use a bootstrap to estimate the covariance matrix, set \code{vcov. = vcov(Boot(object))}.}
