@@ -100,8 +100,8 @@ Predict.lm <-function (object, newdata, se.fit = FALSE, scale = NULL, df = Inf,
     res.var <- if (is.null(scale)) {
       r <- object$residuals
       rss <- sum(if (is.null(w)) r^2 else r^2 * w)
-      df <- object$df.residual
-      rss/df
+      if (missing(df)) df <- object$df.residual
+      rss/object$df.residual
     }
     else scale^2
     if (type != "terms") {
